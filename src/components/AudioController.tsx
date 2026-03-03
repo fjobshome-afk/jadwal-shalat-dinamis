@@ -9,7 +9,7 @@ interface AudioControllerProps {
 }
 
 const TARHIM_OPTIONS = [
-  { id: 'tarhim1', name: 'Shalawat Tarhim', url: 'https://drive.usercontent.google.com/download?id=15wtS8Q8qPeSUMwZNh-2mbYba3gDMAmI8&export=download' },
+  { id: 'tarhim1', name: 'Shalawat Tarhim', url: 'https://archive.org/download/ShalawatTarhim/Shalawat%20Tarhim.mp3' },
   { id: 'tarhim2', name: 'Tilawah Pra-Adzan (Al-Fatihah)', url: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3' },
   { id: 'tarhim3', name: 'Tilawah Pra-Adzan (Ayat Kursi)', url: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/262.mp3' },
 ];
@@ -20,9 +20,8 @@ const ADHAN_OPTIONS = [
 ];
 
 const ADHAN_SUBUH_OPTIONS = [
-  { id: 'subuh1', name: 'Adzan Subuh (Makkah)', url: 'https://archive.org/download/AdzanSubuhMakkah/Adzan%20Subuh%20Makkah.mp3' },
-  { id: 'subuh2', name: 'Adzan Subuh (Merdu)', url: 'https://archive.org/download/AdzanSubuhMerdu/Adzan%20Subuh%20Merdu.mp3' },
-  { id: 'subuh3', name: 'Adzan Subuh (Wikimedia)', url: 'https://upload.wikimedia.org/wikipedia/commons/b/b4/Adhan_Fajr.ogg' },
+  { id: 'subuh1', name: 'Adzan Subuh (Makkah)', url: 'https://archive.org/download/MakkahFajrAdhan6913SheikhAliMullah/Makkah%20Fajr%20Adhan%206-9-13%20Sheikh%20Ali%20Mullah.mp3' },
+  { id: 'subuh2', name: 'Adzan Subuh (Mishary)', url: 'https://archive.org/download/adhan-fajr-afasy/Adhan-Fajr-Afasy.mp3' },
 ];
 
 export default function AudioController({ nextPrayerTime, nextPrayerName }: AudioControllerProps) {
@@ -185,23 +184,23 @@ export default function AudioController({ nextPrayerTime, nextPrayerName }: Audi
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/60 backdrop-blur-sm"
           >
-            <div className="bg-slate-900 border border-white/10 rounded-2xl p-6 w-full max-w-md shadow-2xl">
-              <div className="flex justify-between items-center mb-6">
-                <h3 className="text-xl font-semibold text-white">Pengaturan Suara</h3>
+            <div className="bg-slate-900 border border-white/10 rounded-xl p-4 w-full max-w-md shadow-2xl max-h-[230px] overflow-y-auto">
+              <div className="flex justify-between items-center mb-4 sticky top-0 bg-slate-900 z-10 pb-2 border-b border-white/10">
+                <h3 className="text-lg font-semibold text-white">Pengaturan Suara</h3>
                 <button 
                   onClick={() => setShowSettings(false)}
                   className="text-white/60 hover:text-white transition-colors"
                 >
-                  <X size={24} />
+                  <X size={20} />
                 </button>
               </div>
 
-              <div className="space-y-6">
+              <div className="space-y-4">
                 {/* Volume Control */}
-                <div className="space-y-3">
-                  <label className="text-sm font-medium text-white/80 flex justify-between">
+                <div className="space-y-2">
+                  <label className="text-xs font-medium text-white/80 flex justify-between">
                     <span>Volume</span>
                     <span>{Math.round(volume * 100)}%</span>
                   </label>
@@ -212,18 +211,18 @@ export default function AudioController({ nextPrayerTime, nextPrayerName }: Audi
                     step="0.01"
                     value={volume}
                     onChange={(e) => setVolume(parseFloat(e.target.value))}
-                    className="w-full h-2 bg-white/20 rounded-lg appearance-none cursor-pointer accent-emerald-500"
+                    className="w-full h-1.5 bg-white/20 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                   />
                 </div>
 
                 {/* Tarhim Selection */}
-                <div className="space-y-3">
-                  <label className="text-sm font-medium text-white/80">Pilihan Pra-Adzan</label>
+                <div className="space-y-2">
+                  <label className="text-xs font-medium text-white/80">Pilihan Pra-Adzan</label>
                   <div className="flex gap-2">
                     <select
                       value={selectedTarhim}
                       onChange={(e) => setSelectedTarhim(e.target.value)}
-                      className="flex-1 bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500"
+                      className="flex-1 bg-black/30 border border-white/10 rounded-lg px-2 py-1.5 text-white text-xs focus:outline-none focus:border-emerald-500"
                     >
                       {TARHIM_OPTIONS.map(option => (
                         <option key={option.id} value={option.id} className="bg-slate-900">
@@ -233,7 +232,7 @@ export default function AudioController({ nextPrayerTime, nextPrayerName }: Audi
                     </select>
                     <button
                       onClick={() => testAudio('tarhim')}
-                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                         isPlayingTarhim ? 'bg-red-500/20 text-red-400 border border-red-500/50' : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 hover:bg-emerald-500/30'
                       }`}
                     >
@@ -243,13 +242,13 @@ export default function AudioController({ nextPrayerTime, nextPrayerName }: Audi
                 </div>
 
                 {/* Adhan Selection */}
-                <div className="space-y-3">
-                  <label className="text-sm font-medium text-white/80">Pilihan Adzan (Dzuhur-Isya)</label>
+                <div className="space-y-2">
+                  <label className="text-xs font-medium text-white/80">Pilihan Adzan (Dzuhur-Isya)</label>
                   <div className="flex gap-2">
                     <select
                       value={selectedAdhan}
                       onChange={(e) => setSelectedAdhan(e.target.value)}
-                      className="flex-1 bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500"
+                      className="flex-1 bg-black/30 border border-white/10 rounded-lg px-2 py-1.5 text-white text-xs focus:outline-none focus:border-emerald-500"
                     >
                       {ADHAN_OPTIONS.map(option => (
                         <option key={option.id} value={option.id} className="bg-slate-900">
@@ -259,7 +258,7 @@ export default function AudioController({ nextPrayerTime, nextPrayerName }: Audi
                     </select>
                     <button
                       onClick={() => testAudio('adhan')}
-                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                         isPlayingAdhan && adhanAudioRef.current && !adhanAudioRef.current.paused ? 'bg-red-500/20 text-red-400 border border-red-500/50' : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 hover:bg-emerald-500/30'
                       }`}
                     >
@@ -269,13 +268,13 @@ export default function AudioController({ nextPrayerTime, nextPrayerName }: Audi
                 </div>
 
                 {/* Adhan Subuh Selection */}
-                <div className="space-y-3">
-                  <label className="text-sm font-medium text-white/80">Pilihan Adzan Subuh</label>
+                <div className="space-y-2">
+                  <label className="text-xs font-medium text-white/80">Pilihan Adzan Subuh</label>
                   <div className="flex gap-2">
                     <select
                       value={selectedAdhanSubuh}
                       onChange={(e) => setSelectedAdhanSubuh(e.target.value)}
-                      className="flex-1 bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500"
+                      className="flex-1 bg-black/30 border border-white/10 rounded-lg px-2 py-1.5 text-white text-xs focus:outline-none focus:border-emerald-500"
                     >
                       {ADHAN_SUBUH_OPTIONS.map(option => (
                         <option key={option.id} value={option.id} className="bg-slate-900">
@@ -285,7 +284,7 @@ export default function AudioController({ nextPrayerTime, nextPrayerName }: Audi
                     </select>
                     <button
                       onClick={() => testAudio('adhanSubuh')}
-                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                         isPlayingAdhan && adhanSubuhAudioRef.current && !adhanSubuhAudioRef.current.paused ? 'bg-red-500/20 text-red-400 border border-red-500/50' : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 hover:bg-emerald-500/30'
                       }`}
                     >
