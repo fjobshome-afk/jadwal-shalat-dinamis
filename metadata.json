@@ -1,0 +1,5 @@
+{
+  "name": "Jadwal Shalat Dinamis",
+  "description": "Aplikasi jadwal shalat dengan animasi pergerakan matahari dan bulan, deteksi lokasi otomatis, serta suara azan dan tarhim.",
+  "requestFramePermissions": ["geolocation"]
+}
