@@ -95,7 +95,7 @@ export default function Background({ currentTime, sunrise, sunset }: BackgroundP
 
       {/* Sun or Moon */}
       <motion.div
-        className="absolute w-24 h-24 rounded-full shadow-2xl"
+        className="absolute w-12 h-12 md:w-16 md:h-16 rounded-full shadow-2xl"
         animate={{
           left: `${x}vw`,
           top: `${y}vh`,
@@ -108,20 +108,20 @@ export default function Background({ currentTime, sunrise, sunset }: BackgroundP
             ? 'radial-gradient(circle, #ffd700 0%, #ff8c00 100%)' 
             : 'radial-gradient(circle, #f4f6f0 0%, #d1d5db 100%)',
           boxShadow: isDay 
-            ? '0 0 60px 20px rgba(255, 215, 0, 0.4)' 
-            : '0 0 40px 10px rgba(255, 255, 255, 0.2)',
+            ? '0 0 30px 10px rgba(255, 215, 0, 0.4)' 
+            : '0 0 20px 5px rgba(255, 255, 255, 0.2)',
         }}
       >
         {!isDay && (
-          <div className="absolute top-2 right-2 w-16 h-16 rounded-full bg-transparent shadow-[-10px_10px_0_0_rgba(0,0,0,0.1)]" />
+          <div className="absolute top-1 right-1 w-8 h-8 md:w-10 md:h-10 rounded-full bg-transparent shadow-[-5px_5px_0_0_rgba(0,0,0,0.1)]" />
         )}
       </motion.div>
 
       {/* Landscape Silhouette */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-black/80 z-10" style={{
+      <div className="absolute bottom-0 left-0 right-0 h-16 md:h-24 bg-black/80 z-10" style={{
         clipPath: 'polygon(0% 100%, 0% 40%, 10% 30%, 20% 50%, 30% 20%, 40% 60%, 50% 10%, 60% 50%, 70% 30%, 80% 60%, 90% 20%, 100% 40%, 100% 100%)'
       }} />
-      <div className="absolute bottom-0 left-0 right-0 h-40 bg-black/60 z-0" style={{
+      <div className="absolute bottom-0 left-0 right-0 h-20 md:h-32 bg-black/60 z-0" style={{
         clipPath: 'polygon(0% 100%, 0% 60%, 15% 40%, 25% 70%, 40% 30%, 55% 80%, 65% 40%, 80% 70%, 95% 30%, 100% 50%, 100% 100%)'
       }} />
     </div>

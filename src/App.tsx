@@ -30,7 +30,6 @@ export default function App() {
           setLocation({ lat: latitude, lng: longitude });
 
           try {
-            // Reverse geocoding using BigDataCloud free API
             const response = await fetch(
               `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=id`
             );
@@ -41,19 +40,23 @@ export default function App() {
           }
         },
         (err) => {
-          setError('Izin lokasi ditolak. Silakan izinkan akses lokasi untuk jadwal yang akurat.');
+          // Fallback to Jakarta
+          setLocation({ lat: -6.2088, lng: 106.8456 });
+          setLocationName('Jakarta (Default)');
         }
       );
     } else {
-      setError('Geolocation tidak didukung di browser ini.');
+      // Fallback to Jakarta
+      setLocation({ lat: -6.2088, lng: 106.8456 });
+      setLocationName('Jakarta (Default)');
     }
   }, []);
 
   useEffect(() => {
     if (location) {
       const coordinates = new Coordinates(location.lat, location.lng);
-      // Using Muslim World League calculation method as default
-      const params = CalculationMethod.MuslimWorldLeague();
+      // Using Singapore calculation method as it matches Kemenag standard (20 deg Fajr, 18 deg Isha)
+      const params = CalculationMethod.Singapore();
       const date = new Date();
       const pt = new PrayerTimes(coordinates, date, params);
       setPrayerTimes(pt);
@@ -95,7 +98,7 @@ export default function App() {
   if (nextPrayerName === 'none' || !nextPrayerTime) {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
-    const tomorrowPt = new PrayerTimes(new Coordinates(location.lat, location.lng), tomorrow, CalculationMethod.MuslimWorldLeague());
+    const tomorrowPt = new PrayerTimes(new Coordinates(location.lat, location.lng), tomorrow, CalculationMethod.Singapore());
     nextPrayerTime = tomorrowPt.fajr;
   }
 
@@ -107,39 +110,39 @@ export default function App() {
     nextPrayerName === 'maghrib' ? 'Maghrib' : 'Isya';
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden font-sans text-white selection:bg-emerald-500/30">
+    <div className="relative h-[250px] w-full overflow-hidden font-sans text-white selection:bg-emerald-500/30">
       <Background currentTime={currentTime} sunrise={prayerTimes.sunrise} sunset={prayerTimes.sunset} />
       
       <AudioController nextPrayerTime={nextPrayerTime} nextPrayerName={nextPrayerLabel} />
 
-      <main className="relative z-10 flex flex-col h-screen p-6 md:p-12 justify-between">
+      <main className="relative z-10 flex flex-col h-full p-3 justify-between">
         {/* Header: Location and Current Date/Time */}
-        <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <header className="flex flex-row justify-between items-center gap-2">
           <motion.div 
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="flex items-center space-x-3 bg-black/20 backdrop-blur-md px-6 py-3 rounded-full border border-white/10"
+            className="flex items-center space-x-1.5 bg-black/20 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10"
           >
-            <MapPin className="w-5 h-5 text-emerald-400" />
-            <span className="text-lg font-medium tracking-wide">{locationName}</span>
+            <MapPin className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="text-xs md:text-sm font-medium tracking-wide truncate max-w-[150px] md:max-w-[200px]">{locationName}</span>
           </motion.div>
 
           <motion.div 
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="flex flex-col items-end"
+            className="flex flex-col items-end pr-16 md:pr-20"
           >
-            <span className="text-4xl font-bold font-mono tabular-nums tracking-tight">
+            <span className="text-lg md:text-xl font-bold font-mono tabular-nums tracking-tight leading-none">
               {format(currentTime, 'HH:mm:ss')}
             </span>
-            <span className="text-sm font-medium text-white/70 uppercase tracking-widest mt-1">
-              {format(currentTime, 'EEEE, d MMMM yyyy', { locale: id })}
+            <span className="text-[10px] md:text-xs font-medium text-white/70 uppercase tracking-widest mt-0.5">
+              {format(currentTime, 'EEEE, d MMM yyyy', { locale: id })}
             </span>
           </motion.div>
         </header>
 
         {/* Center: Next Prayer Countdown */}
-        <div className="flex-1 flex items-center justify-center">
+        <div className="flex-1 flex items-center justify-center -mt-2">
           <NextPrayer nextPrayerName={nextPrayerLabel} nextPrayerTime={nextPrayerTime} />
         </div>
 

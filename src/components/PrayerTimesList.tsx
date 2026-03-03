@@ -9,29 +9,29 @@ interface PrayerTimesListProps {
 
 export default function PrayerTimesList({ prayers, nextPrayerName }: PrayerTimesListProps) {
   return (
-    <div className="flex flex-row gap-4 overflow-x-auto pb-4 w-full justify-start md:justify-center px-4">
+    <div className="flex flex-row gap-2 overflow-x-auto pb-2 w-full justify-start md:justify-center px-2">
       {prayers.map((prayer, index) => {
         const isNext = prayer.name === nextPrayerName;
         return (
           <motion.div
             key={prayer.name}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
-            className={`flex flex-col items-center justify-center p-4 rounded-2xl backdrop-blur-md border border-white/10 min-w-[120px] ${
-              isNext ? 'bg-white/30 shadow-[0_0_20px_rgba(255,255,255,0.3)]' : 'bg-black/30'
+            className={`flex flex-col items-center justify-center p-2 rounded-xl backdrop-blur-md border border-white/10 min-w-[70px] md:min-w-[90px] ${
+              isNext ? 'bg-white/30 shadow-[0_0_15px_rgba(255,255,255,0.3)]' : 'bg-black/30'
             }`}
           >
-            <span className="text-sm font-medium text-white/80 uppercase tracking-wider mb-2">
+            <span className="text-[10px] md:text-xs font-medium text-white/80 uppercase tracking-wider mb-1">
               {prayer.name}
             </span>
-            <span className="text-2xl font-bold text-white font-mono">
+            <span className="text-sm md:text-lg font-bold text-white font-mono">
               {format(prayer.time, 'HH:mm')}
             </span>
             {isNext && (
               <motion.div
                 layoutId="next-indicator"
-                className="w-8 h-1 bg-emerald-400 rounded-full mt-3"
+                className="w-6 h-0.5 bg-emerald-400 rounded-full mt-1.5"
               />
             )}
           </motion.div>

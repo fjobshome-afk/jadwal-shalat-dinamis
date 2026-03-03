@@ -32,31 +32,28 @@ export default function NextPrayer({ nextPrayerName, nextPrayerTime }: NextPraye
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="flex flex-col items-center justify-center space-y-4"
+      className="flex flex-col items-center justify-center space-y-1"
     >
-      <h2 className="text-2xl md:text-4xl font-light text-white/80 uppercase tracking-[0.2em]">
+      <h2 className="text-sm md:text-base font-medium text-white/80 uppercase tracking-widest">
         Menuju {nextPrayerName}
       </h2>
-      <div className="flex items-baseline space-x-2 md:space-x-4">
-        <div className="flex flex-col items-center">
-          <span className="text-6xl md:text-9xl font-bold text-white font-mono tabular-nums">
+      <div className="flex items-baseline space-x-1 md:space-x-2">
+        <div className="flex items-center">
+          <span className="text-3xl md:text-5xl font-bold text-white font-mono tabular-nums">
             {formatTime(hours)}
           </span>
-          <span className="text-sm md:text-lg text-white/60 uppercase tracking-widest mt-2">Jam</span>
         </div>
-        <span className="text-6xl md:text-9xl font-bold text-white/50 animate-pulse pb-8">:</span>
-        <div className="flex flex-col items-center">
-          <span className="text-6xl md:text-9xl font-bold text-white font-mono tabular-nums">
+        <span className="text-3xl md:text-5xl font-bold text-white/50 pb-1">:</span>
+        <div className="flex items-center">
+          <span className="text-3xl md:text-5xl font-bold text-white font-mono tabular-nums">
             {formatTime(minutes)}
           </span>
-          <span className="text-sm md:text-lg text-white/60 uppercase tracking-widest mt-2">Menit</span>
         </div>
-        <span className="text-6xl md:text-9xl font-bold text-white/50 animate-pulse pb-8">:</span>
-        <div className="flex flex-col items-center">
-          <span className="text-6xl md:text-9xl font-bold text-emerald-400 font-mono tabular-nums">
+        <span className="text-3xl md:text-5xl font-bold text-white/50 pb-1">:</span>
+        <div className="flex items-center">
+          <span className="text-3xl md:text-5xl font-bold text-emerald-400 font-mono tabular-nums">
             {formatTime(seconds)}
           </span>
-          <span className="text-sm md:text-lg text-emerald-400/60 uppercase tracking-widest mt-2">Detik</span>
         </div>
       </div>
     </motion.div>
